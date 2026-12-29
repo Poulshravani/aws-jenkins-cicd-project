@@ -2,21 +2,16 @@ pipeline {
     agent any
 
     stages {
-        stage('Welcome') {
+        stage('Checkout') {
             steps {
-                echo 'Welcome to AWS CI/CD Project'
+                checkout scm
             }
         }
 
-        stage('GitHub Checkout') {
+        stage('Build Docker Image') {
             steps {
-                echo 'GitHub source code connected successfully'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Build completed successfully'
+                sh 'docker build -t aws-jenkins-app:${BUILD_NUMBER} .'
+                sh 'docker tag aws-jenkins-app:${BUILD_NUMBER} aws-jenkins-app:latest'
             }
         }
     }
